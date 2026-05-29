@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>プライバシーポリシー | soundbase</title>
+  <meta name="description" content="SoundBase プライバシーポリシー" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #007AFF;
+      --ink:  #1a1a1a;
+      --ink2: #444;
+      --ink3: #888;
+      --bdr:  #ddd;
+      --bg:   #fff;
+      --bglt: #f8f8f8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── ヘッダー ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 3px solid var(--blue);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; }
+    .logo-sound { color: var(--ink); }
+    .logo-base  { color: var(--blue); }
+    .header-sep { color: var(--bdr); font-size: 18px; }
+    .header-sub { font-size: 13px; color: var(--ink2); }
+    .header-spacer { flex: 1; }
+    .progress-wrap { display: flex; align-items: center; gap: 6px; }
+    .progress-bar  { width: 80px; height: 3px; background: #eee; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #ccc; border-radius: 2px; transition: width 0.1s, background 0.4s; }
+    .progress-pct  { font-size: 11px; font-family: monospace; color: var(--ink3); min-width: 32px; }
+
+    /* ── メイン ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 120px;
+    }
+
+    /* タイトル */
+    .page-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .page-date  { font-size: 12px; color: var(--ink3); margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--bdr); }
+
+    /* 読了バナー */
+    .banner {
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 11px 14px;
+      margin-bottom: 20px;
+      border-left: 3px solid #d97706;
+      background: #fffbeb;
+      color: #92400e;
+      transition: all 0.3s;
+    }
+    .banner.done {
+      border-left-color: var(--blue);
+      background: #f0fdf4;
+      color: #14532d;
+    }
+
+    /* 前文 */
+    .preamble { color: var(--ink2); margin-bottom: 24px; }
+
+    /* 目次ボックス */
+    .toc-box {
+      background: var(--bglt);
+      border: 1px solid var(--bdr);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .toc-label { font-size: 13px; font-weight: 700; }
+    .btn-expand-all {
+      font-size: 12px;
+      color: #fff;
+      background: var(--blue);
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-expand-all:hover { opacity: 0.85; }
+    .toc-list { list-style: decimal; padding-left: 20px; }
+    .toc-list li { margin-bottom: 6px; }
+    .toc-list a { font-size: 13px; color: var(--blue); text-decoration: underline; }
+    .toc-list a:hover { opacity: 0.75; }
+
+    /* アコーディオンセクション */
+    .section {
+      border: 1px solid var(--bdr);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      scroll-margin-top: 68px;
+    }
+    .section.warn { border-color: #fecaca; }
+
+    .section-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .section-toggle:hover { background: var(--bglt); }
+    .section.warn .section-toggle { background: #fff5f5; }
+    .section.warn .section-toggle:hover { background: #fef2f2; }
+    .section[open] .section-toggle { background: var(--bglt); }
+    .section.warn[open] .section-toggle { background: #fef2f2; }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      border-left: 3px solid var(--blue);
+      padding-left: 10px;
+      line-height: 1.4;
+    }
+    .section.warn .section-title { color: #d32f2f; border-left-color: #d32f2f; }
+
+    .section-arrow {
+      font-size: 11px;
+      color: var(--ink3);
+      flex-shrink: 0;
+      transition: transform 0.25s, color 0.2s;
+      display: inline-block;
+    }
+    .section[open] .section-arrow { transform: rotate(180deg); color: var(--blue); }
+
+    .section-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .section[open] .section-body { max-height: 3000px; }
+
+    .section-inner {
+      padding: 16px 18px 12px;
+      background: var(--bg);
+    }
+    .section.warn .section-inner { background: #fef2f2; }
+
+    /* 本文 */
+    .p { color: var(--ink2); margin-bottom: 12px; line-height: 1.9; }
+    .p.warn { color: #7f1d1d; }
+
+    /* テーブル */
+    .def-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    .def-table tr { border-bottom: 1px solid var(--bdr); }
+    .section.warn .def-table tr { border-bottom-color: #fca5a5; }
+    .def-table th {
+      width: 36%;
+      padding: 11px 14px 11px 0;
+      text-align: left;
+      font-weight: 700;
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .section.warn .def-table th { color: #9b1c1c; }
+    .def-table td {
+      padding: 11px 0;
+      vertical-align: top;
+      color: var(--ink2);
+      line-height: 1.75;
+    }
+    .section.warn .def-table td { color: #7f1d1d; }
+
+    /* 同意バー */
+    #consent-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 64px;
+      padding: 0 20px;
+      background: #1a1a1a;
+      border-top: 1px solid #333;
+      transition: background 0.3s;
+      z-index: 200;
+    }
+    #consent-bar.declined { background: #2d0a06; border-top-color: #7f1d1d; }
+    #consent-bar.agreed { display: none; }
+    .consent-text { flex: 1; }
+    .consent-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .consent-sub   { font-size: 12px; color: #666; }
+    #consent-bar.declined .consent-title { color: #fca5a5; }
+    #consent-bar.declined .consent-sub   { color: #fca5a5; }
+    .consent-btns  { display: flex; gap: 8px; }
+    #btn-decline {
+      height: 34px; padding: 0 14px;
+      background: transparent; border: 1px solid #555;
+      border-radius: 4px; color: #aaa; font-size: 13px; cursor: pointer;
+    }
+    #btn-agree {
+      height: 34px; padding: 0 20px; border: none;
+      border-radius: 4px; font-size: 13px; font-weight: 700;
+      background: #333; color: #666; cursor: not-allowed;
+      transition: background 0.2s, color 0.2s;
+    }
+    #btn-agree.ready { background: var(--blue); color: #fff; cursor: pointer; }
+
+    /* モーダル */
+    #modal-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(0,0,0,0.55);
+      align-items: center; justify-content: center;
+    }
+    #modal-overlay.show { display: flex; }
+    #modal-box {
+      background: var(--bg); border-radius: 6px;
+      padding: 36px 32px; max-width: 340px; width: 90%;
+      text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .modal-icon {
+      width: 48px; height: 48px; background: var(--blue); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    }
+    .modal-title { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .modal-body  { font-size: 13px; color: var(--ink2); line-height: 1.8; margin-bottom: 6px; }
+    .modal-ts    { font-size: 11px; color: var(--ink3); font-family: monospace; margin-bottom: 24px; }
+    #btn-modal-close {
+      height: 38px; padding: 0 28px; background: var(--ink); border: none;
+      border-radius: 4px; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 28px 16px 100px; }
+      .def-table th { white-space: normal; width: 40%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <span class="logo"><span class="logo-sound">sound</span><span class="logo-base">base</span></span>
+      <span class="header-sep">|</span>
+      <span class="header-sub">プライバシーポリシー</span>
+      <span class="header-spacer"></span>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">プライバシーポリシー</h1>
+    <p class="page-date">施行日：2025年__月__日　／　最終改定：2025年__月__日</p>
+
+    <!-- 読了バナー -->
+    <div class="banner" id="banner">
+      各セクションを開いて内容をご確認ください。最下部まで到達すると同意ボタンが有効になります。
+    </div>
+
+    <!-- 前文 -->
+    <p class="preamble">
+      SoundBase（以下「本サービス」）は、ユーザーの皆様のプライバシーを尊重し、個人情報の適切な保護に努めます。本プライバシーポリシーは、本サービスにおける個人情報の収集・利用・管理方針についてご説明するものです。本サービスをご利用いただく前に必ずお読みください。
+    </p>
+
+    <!-- 目次 -->
+    <div class="toc-box">
+      <div class="toc-header">
+        <span class="toc-label">目次</span>
+        <button class="btn-expand-all" id="btn-expand-all">▼ すべて展開して最下部へ</button>
+      </div>
+      <ol class="toc-list">
+        <li><a href="#warn">公開チャットに個人情報を投稿しないでください</a></li>
+        <li><a href="#s1">１．収集する情報</a></li>
+        <li><a href="#s2">２．公開チャット機能について</a></li>
+        <li><a href="#s3">３．情報の利用目的</a></li>
+        <li><a href="#s4">４．情報の第三者提供</a></li>
+        <li><a href="#s5">５．保存とセキュリティ</a></li>
+        <li><a href="#s6">６．ユーザーの権利</a></li>
+        <li><a href="#s7">７．Cookieと解析ツール</a></li>
+        <li><a href="#s8">８．未成年者のプライバシー</a></li>
+        <li><a href="#s9">９．画像データの取り扱い</a></li>
+        <li><a href="#s10">１０．プライバシーポリシーの変更</a></li>
+        <li><a href="#s11">１１．お問い合わせ</a></li>
+      </ol>
+    </div>
+
+    <!-- 警告 -->
+    <div class="section warn" id="warn">
+      <button class="section-toggle" onclick="toggleSection('warn')">
+        <span class="section-title">公開チャットに個人情報を投稿しないでください</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p warn">公開チャットに投稿した内容は<strong>全ユーザーに公開</strong>されます。一度投稿した内容の完全な削除は技術的に保証できません。以下のような情報は絶対に投稿しないでください。</p>
+          <table class="def-table">
+            <tr><th>氏名・住所・電話番号</th><td>フルネーム、自宅・職場の住所、電話番号</td></tr>
+            <tr><th>パスワード・認証情報</th><td>パスワード、暗証番号、秘密の質問の答え</td></tr>
+            <tr><th>金融・決済情報</th><td>クレジットカード番号、口座番号、取引明細</td></tr>
+            <tr><th>健康・医療情報</th><td>病歴、診断結果、服用中の薬など</td></tr>
+            <tr><th>他者を特定できる情報</th><td>第三者のプロフィール写真、個人情報、所在地など</td></tr>
+          </table>
+          <p class="p warn">誤って投稿した場合は速やかに削除するか、<strong>music.app.jp7@gmail.com</strong> までご連絡ください。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- s1 -->
+    <div class="section" id="s1">
+      <button class="section-toggle" onclick="toggleSection('s1')">
+        <span class="section-title">１．収集する情報</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">本サービスは、以下の情報をユーザーから収集することがあります。</p>
+          <table class="def-table">
+            <tr><th>アカウント情報</th><td>ユーザー名、メールアドレス、パスワード（ハッシュ化して保存）、プロフィール画像</td></tr>
+            <tr><th>公開チャットデータ</th><td>投稿されたメッセージ、テキスト、添付ファイル、投稿日時</td></tr>
+            <tr><th>音楽・利用データ</th><td>再生履歴、プレイリスト、お気に入り楽曲、検索クエリ</td></tr>
+            <tr><th>端末・ログ情報</th><td>IPアドレス、デバイス種別、OS・アプリバージョン、アクセス日時、クラッシュレポート</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s2 -->
+    <div class="section" id="s2">
+      <button class="section-toggle" onclick="toggleSection('s2')">
+        <span class="section-title">２．公開チャット機能について</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">公開チャット機能のご利用にあたり、以下の点にご注意ください。</p>
+          <table class="def-table">
+            <tr><th>公開範囲</th><td>投稿内容（メッセージ・画像・添付ファイルを含む）は本サービスの全ユーザーが閲覧できます。</td></tr>
+            <tr><th>データの保存</th><td>投稿されたメッセージはサーバーに保存されます。削除リクエストに応じますが、完全な消去は技術的に保証できない場合があります。</td></tr>
+            <tr><th>外部への流出</th><td>スクリーンショット等により本サービス外部に共有される可能性があります。</td></tr>
+            <tr><th>モデレーション</th><td>利用規約に違反するコンテンツを監視・削除するため、投稿内容を確認することがあります。</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s3 -->
+    <div class="section" id="s3">
+      <button class="section-toggle" onclick="toggleSection('s3')">
+        <span class="section-title">３．情報の利用目的</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">収集した情報は、以下の目的でのみ利用します。</p>
+          <table class="def-table">
+            <tr><th>サービスの提供・改善</th><td>アカウント管理、機能の提供、パフォーマンスの最適化</td></tr>
+            <tr><th>パーソナライズ</th><td>音楽レコメンデーション、UIカスタマイズなど、ユーザー体験の向上</td></tr>
+            <tr><th>セキュリティ対策</th><td>不正アクセスの検知、スパム・ハラスメントの防止、利用規約の執行</td></tr>
+            <tr><th>分析・統計</th><td>匿名化・集計されたデータによるサービス改善のための分析</td></tr>
+            <tr><th>ご連絡・通知</th><td>重要なお知らせ、アップデート情報、サポート対応</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s4 -->
+    <div class="section" id="s4">
+      <button class="section-toggle" onclick="toggleSection('s4')">
+        <span class="section-title">４．情報の第三者提供</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">当社は、以下の場合を除き、ユーザーの個人情報を第三者に提供・販売しません。</p>
+          <table class="def-table">
+            <tr><th>ご本人の同意がある場合</th><td>事前に同意を得た上で提供します。</td></tr>
+            <tr><th>法令に基づく場合</th><td>裁判所・行政機関からの法的要請への対応のため。</td></tr>
+            <tr><th>業務委託先</th><td>守秘義務契約を締結したクラウドサービス・分析ツール等の委託先と、サービス提供に必要な範囲で共有します。</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s5 -->
+    <div class="section" id="s5">
+      <button class="section-toggle" onclick="toggleSection('s5')">
+        <span class="section-title">５．保存とセキュリティ</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <table class="def-table">
+            <tr><th>通信の暗号化</th><td>すべての通信はTLS/SSLで暗号化されています。パスワードはハッシュ化して保存します。</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s6 -->
+    <div class="section" id="s6">
+      <button class="section-toggle" onclick="toggleSection('s6')">
+        <span class="section-title">６．ユーザーの権利</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">ご自身の個人情報について、以下の権利を行使できます。権利の行使はお問い合わせ窓口までご連絡ください。本人確認の上、合理的な期間内に対応します。</p>
+          <table class="def-table">
+            <tr><th>アクセス権</th><td>当社が保有するご自身の情報の開示を求める権利</td></tr>
+            <tr><th>訂正権</th><td>不正確な情報の訂正・更新を求める権利</td></tr>
+            <tr><th>削除権</th><td>アカウントおよび関連データの削除を求める権利（法令上の保存義務がある情報を除く）</td></tr>
+            <tr><th>利用停止権</th><td>マーケティング等の特定目的での情報利用の停止を求める権利</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- s7 -->
+    <div class="section" id="s7">
+      <button class="section-toggle" onclick="toggleSection('s7')">
+        <span class="section-title">７．Cookieと解析ツール</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">本サービスは、サービス改善および利用状況の分析を目的として、Cookieおよび解析ツール（Firebase Analytics等）を使用することがあります。ブラウザ設定によりCookieを無効化できますが、一部機能が制限される場合があります。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- s8 -->
+    <div class="section" id="s8">
+      <button class="section-toggle" onclick="toggleSection('s8')">
+        <span class="section-title">８．未成年者のプライバシー</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">本サービスは13歳未満（国・地域によっては16歳未満）のお子様を対象としていません。該当する方の個人情報と確認された場合は速やかに削除します。心当たりのある場合は下記にご連絡ください。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- s9 -->
+    <div class="section" id="s9">
+      <button class="section-toggle" onclick="toggleSection('s9')">
+        <span class="section-title">９．画像データの取り扱い</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">本サービスでは、ユーザーがアップロードした画像を解析し、音楽を生成・提案する機能を提供しています。画像データの取り扱いは以下のとおりです。</p>
+          <table class="def-table">
+            <tr><th>収集する画像データ</th><td>ユーザーが任意にアップロードした画像ファイル（JPEG・PNG・HEIC等）。カメラへのアクセスは明示的な許可を得た場合のみ行います。</td></tr>
+            <tr><th>利用目的</th><td>画像の色調・構図・被写体等を解析し、音楽の生成・レコメンデーションのみに使用します。マーケティングや第三者への販売には利用しません。</td></tr>
+            <tr><th>サーバーへの送信</th><td>解析処理のため、画像データは暗号化（TLS/SSL）された通信でサーバーに送信されます。</td></tr>
+            <tr><th>保存期間</th><td>解析完了後、原則として24時間以内にサーバーから自動削除します。ユーザーが明示的に保存を選択した場合はアカウントに紐づけて保持します。</td></tr>
+            <tr><th>顔・個人情報の扱い</th><td>画像に含まれる顔・氏名・場所等の個人を特定できる情報は音楽生成に使用せず、抽出・保存もしません。</td></tr>
+            <tr><th>第三者への提供</th><td>画像データを第三者のAIモデルの学習データとして提供することはありません。業務委託先とは守秘義務契約を締結しています。</td></tr>
+            <tr><th>ユーザーの権利</th><td>アップロード済み画像の削除はアプリ内の設定またはお問い合わせ窓口から申請できます。</td></tr>
+          </table>
+          <p class="p">画像に他者が写っている場合は、その方の同意を得た上でアップロードしてください。肖像権・著作権を侵害するコンテンツのアップロードは禁止しています。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- s10 -->
+    <div class="section" id="s10">
+      <button class="section-toggle" onclick="toggleSection('s10')">
+        <span class="section-title">１０．プライバシーポリシーの変更</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">法令の改正やサービス内容の変更に伴い、本ポリシーを改定することがあります。重要な変更がある場合はアプリ内通知またはメールにてお知らせします。変更後も継続してご利用いただいた場合、改定後のポリシーに同意したものとみなします。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- s11 -->
+    <div class="section" id="s11">
+      <button class="section-toggle" onclick="toggleSection('s11')">
+        <span class="section-title">１１．お問い合わせ</span>
+        <span class="section-arrow">▼</span>
+      </button>
+      <div class="section-body">
+        <div class="section-inner">
+          <p class="p">本プライバシーポリシーに関するご質問・ご要望は、下記までお問い合わせください。</p>
+          <table class="def-table">
+            <tr><th>窓口名</th><td>SoundBase 個人情報管理窓口</td></tr>
+            <tr><th>メール</th><td><a href="mailto:music.app.jp7@gmail.com" style="color:var(--blue)">music.app.jp7@gmail.com</a></td></tr>
+            <tr><th>運営元</th><td>SoundBase 運営事務局</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-end" style="height:1px;"></div>
+  </main>
+
+  <!-- 同意バー -->
+  <div id="consent-bar">
+    <div class="consent-text">
+      <div class="consent-title">プライバシーポリシーへの同意</div>
+      <div class="consent-sub" id="consent-sub">最下部までスクロールして全文をお読みください。</div>
+    </div>
+    <div class="consent-btns">
+      <button id="btn-decline" onclick="handleDecline()">同意しない</button>
+      <button id="btn-agree" onclick="handleAgree()">同意する</button>
+    </div>
+  </div>
+
+  <!-- モーダル -->
+  <div id="modal-overlay" onclick="closeModal()">
+    <div id="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M5 11L9.5 16L17 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="modal-title">同意が完了しました</div>
+      <p class="modal-body">SoundBase プライバシーポリシーへのご同意ありがとうございます。安心してサービスをご利用ください。</p>
+      <p class="modal-ts" id="modal-ts"></p>
+      <button id="btn-modal-close" onclick="closeModal()">閉じる</button>
+    </div>
+  </div>
+
+  <script>
+    const ALL_IDS = ["warn","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"];
+    let hasRead = false;
+
+    // アコーディオン開閉
+    function toggleSection(id) {
+      const el = document.getElementById(id);
+      el.toggleAttribute("open");
+    }
+
+    function openSection(id) {
+      document.getElementById(id).setAttribute("open","");
+    }
+
+    // 目次クリック → 開いてスクロール
+    document.querySelectorAll(".toc-list a").forEach(a => {
+      a.addEventListener("click", e => {
+        const id = a.getAttribute("href").slice(1);
+        openSection(id);
+      });
+    });
+
+    // すべて展開して最下部へ
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      ALL_IDS.forEach(openSection);
+      setTimeout(() => {
+        document.getElementById("page-end").scrollIntoView({ behavior: "smooth", block: "end" });
+      }, 80);
+    });
+
+    // スクロール進捗 & 読了検知
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY;
+      const total = document.body.scrollHeight - window.innerHeight;
+      const pct = total > 0 ? Math.min(100, Math.round(scrolled / total * 100)) : 100;
+
+      const fill = document.getElementById("progress-fill");
+      const pctEl = document.getElementById("progress-pct");
+      fill.style.width = pct + "%";
+      pctEl.textContent = pct + "%";
+
+      const end = document.getElementById("page-end");
+      const rect = end.getBoundingClientRect();
+      if (!hasRead && rect.top <= window.innerHeight + 100) {
+        hasRead = true;
+        fill.style.background = "var(--blue)";
+        pctEl.style.color = "var(--blue)";
+        document.getElementById("banner").classList.add("done");
+        document.getElementById("banner").textContent = "全文をご確認いただきました。画面下の「同意する」ボタンを押して完了してください。";
+        document.getElementById("btn-agree").classList.add("ready");
+        document.getElementById("consent-sub").textContent = "全文を確認済みです。「同意する」を押して完了してください。";
+        document.getElementById("consent-sub").style.color = "#6ee7b7";
+      }
+    }, { passive: true });
+
+    // 同意しない
+    function handleDecline() {
+      const bar = document.getElementById("consent-bar");
+      bar.classList.add("declined");
+      document.querySelector(".consent-title").textContent = "同意されませんでした";
+      document.getElementById("consent-sub").textContent = "同意いただけない場合、本サービスをご利用いただけません。";
+      document.getElementById("btn-decline").style.display = "none";
+    }
+
+    // 同意する
+    function handleAgree() {
+      if (!hasRead) return;
+      const now = new Date();
+      const ts = now.toLocaleDateString("ja-JP", { year:"numeric", month:"long", day:"numeric" })
+        + "　" + now.toLocaleTimeString("ja-JP");
+      document.getElementById("modal-ts").textContent = ts;
+      document.getElementById("modal-overlay").classList.add("show");
+      document.getElementById("consent-bar").classList.add("agreed");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.remove("show");
+    }
+
+    // 警告セクションは初期展開
+    openSection("warn");
+  </script>
+</body>
+</html>
